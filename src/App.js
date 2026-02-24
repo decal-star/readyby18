@@ -384,7 +384,7 @@ export default function App(){
         <h3 style={{fontSize:15,fontWeight:700,color:'#1A1A1A',margin:'0 0 4px'}}>Get notified when accounts launch</h3>
         <p style={{fontSize:12,color:'#777',margin:'0 0 10px',lineHeight:1.4}}>Be first to unlock cloud sync, multi-device access, and the Challenge Journal.</p>
         <input style={S.inp} type="email" placeholder="your@email.com" value={email} onChange={e=>setEmail(e.target.value)}/>
-        <button style={{...S.btn,marginTop:8,opacity:email.trim()?1:0.4}} disabled={!email.trim()} onClick={()=>{if(email.trim()){setAcct(true);if(!proEmail)setProEmail(email);}}}>Join the Waitlist</button>
+        <button style={{...S.btn,marginTop:8,opacity:email.trim()?1:0.4}} disabled={!email.trim()} onClick={()=>{if(email.trim()){fetch('https://formspree.io/f/xgolpjap',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,child_name:name,child_age:curAge,start_age:effAge,categories:selCats.join(', '),type:'general_waitlist'})}).catch(()=>{});setAcct(true);if(!proEmail)setProEmail(email);}}}>Join the Waitlist</button>
       </div>
       :<div style={{margin:'0 20px 16px',padding:14,background:'#F0FFF0',borderRadius:10,border:'1px solid #C8E6C9'}}>
         <span style={{display:'block',fontSize:13,color:'#27AE60',fontWeight:600,marginBottom:4}}>✓ You're on the waitlist!</span>
@@ -501,7 +501,7 @@ export default function App(){
       </div>
       {!proWaitlist?<>
         <div style={{marginBottom:10}}><input style={S.inp} type="email" placeholder="your@email.com" value={proEmail} onChange={e=>setProEmail(e.target.value)}/></div>
-        <button style={{...S.btn,opacity:proEmail.trim()?1:0.4}} disabled={!proEmail.trim()} onClick={()=>{if(proEmail.trim())setProWaitlist(true);}}>Join the Pro Waitlist</button>
+        <button style={{...S.btn,opacity:proEmail.trim()?1:0.4}} disabled={!proEmail.trim()} onClick={()=>{if(proEmail.trim()){fetch('https://formspree.io/f/xpqjogpk',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:proEmail,child_name:name,child_age:curAge,type:'pro_waitlist'})}).catch(()=>{});setProWaitlist(true);}}}>Join the Pro Waitlist</button>
         <p style={{fontSize:11,color:'#AAA',textAlign:'center',margin:'6px 0 0'}}>Be first to access when Pro launches</p>
       </>:<div style={{padding:14,background:'#F0FFF0',borderRadius:10,border:'1px solid #C8E6C9',marginTop:4}}>
         <span style={{display:'block',fontSize:13,color:'#27AE60',fontWeight:600,marginBottom:3}}>✓ You're on the Pro waitlist!</span>
